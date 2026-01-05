@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="十戒占式 - 四柱推命の日干をベースにした神秘的な占いアプリ">
+    <meta name="theme-color" content="#1a0a2e">
+    <title>十戒占式 - 運命のカードが導く真実</title>
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="container">
+        <!-- 入力フォーム画面 -->
+        <section id="input-section" class="section active">
+            <header class="header">
+                <h1 class="title">十戒占式</h1>
+                <p class="subtitle">運命のカードが導く真実</p>
+            </header>
+
+            <form id="fortune-form" class="fortune-form">
+                <div class="form-group">
+                    <label for="name">お名前</label>
+                    <input type="text" id="name" name="name" required placeholder="あなたのお名前を入力">
+                </div>
+
+                <div class="form-group">
+                    <label for="birthdate">生年月日</label>
+                    <input type="date" id="birthdate" name="birthdate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>性別</label>
+                    <div class="gender-options">
+                        <label class="gender-option">
+                            <input type="radio" name="gender" value="male" required>
+                            <span class="gender-btn">男性</span>
+                        </label>
+                        <label class="gender-option">
+                            <input type="radio" name="gender" value="female">
+                            <span class="gender-btn">女性</span>
+                        </label>
+                        <label class="gender-option">
+                            <input type="radio" name="gender" value="other">
+                            <span class="gender-btn">その他</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <span class="btn-text">運命を占う</span>
+                    <span class="btn-icon">✦</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- 結果表示画面 -->
+        <section id="result-section" class="section">
+            <div class="result-container">
+                <p class="result-intro"><span id="result-name"></span>様の運命のカード</p>
+
+                <div class="card-container">
+                    <div class="card" id="fortune-card">
+                        <div class="card-inner">
+                            <div class="card-front">
+                                <div class="card-symbol" id="card-symbol"></div>
+                                <h2 class="card-title" id="card-title"></h2>
+                                <p class="card-element" id="card-element"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fortune-details">
+                    <div class="detail-section">
+                        <h3>基本性格</h3>
+                        <p id="personality"></p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>恋愛運</h3>
+                        <p id="love"></p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>仕事運</h3>
+                        <p id="work"></p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>開運アドバイス</h3>
+                        <p id="advice"></p>
+                    </div>
+                </div>
+
+                <button id="retry-btn" class="retry-btn">もう一度占う</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/fortune.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

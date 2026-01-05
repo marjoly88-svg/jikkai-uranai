@@ -1,0 +1,24 @@
+{
+    "name": "十戒占式 - 運命のカードが導く真実",
+    "short_name": "十戒占式",
+    "description": "四柱推命の日干をベースにした神秘的な占いアプリ",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#0d0519",
+    "theme_color": "#1a0a2e",
+    "orientation": "portrait",
+    "icons": [
+        {
+            "src": "icons/icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        },
+        {
+            "src": "icons/icon.svg",
+            "sizes": "512x512",
+            "type": "image/svg+xml",
+            "purpose": "maskable"
+        }
+    ]
+}

@@ -1,0 +1,468 @@
+/* ===== 基本設定 ===== */
+:root {
+    --primary-color: #c9a227;
+    --primary-dark: #8b7117;
+    --bg-dark: #1a0a2e;
+    --bg-darker: #0d0519;
+    --text-light: #f0e6d3;
+    --text-gold: #d4af37;
+    --accent-purple: #6b3fa0;
+    --accent-pink: #9d4edd;
+    --card-bg: linear-gradient(145deg, #2d1b4e, #1a0a2e);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Serif JP', serif;
+    background: var(--bg-darker);
+    color: var(--text-light);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ===== 星空背景 ===== */
+.stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at bottom, #1a0a2e 0%, #0d0519 100%),
+        radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+        radial-gradient(2px 2px at 160px 120px, rgba(255,255,255,0.9), transparent),
+        radial-gradient(1px 1px at 230px 80px, #fff, transparent),
+        radial-gradient(2px 2px at 300px 150px, rgba(255,255,255,0.7), transparent);
+    background-size: 100% 100%, 350px 350px, 350px 350px, 350px 350px, 350px 350px, 350px 350px, 350px 350px;
+    animation: twinkle 8s ease-in-out infinite;
+    z-index: -1;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* ===== コンテナ ===== */
+.container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* ===== セクション ===== */
+.section {
+    display: none;
+    animation: fadeIn 0.6s ease-out;
+}
+
+.section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== ヘッダー ===== */
+.header {
+    text-align: center;
+    padding: 40px 0;
+}
+
+.title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--text-gold), #fff, var(--text-gold));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s linear infinite;
+    text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+}
+
+@keyframes shimmer {
+    to { background-position: 200% center; }
+}
+
+.subtitle {
+    margin-top: 10px;
+    font-size: 0.95rem;
+    color: rgba(240, 230, 211, 0.7);
+    letter-spacing: 0.3em;
+}
+
+/* ===== フォーム ===== */
+.fortune-form {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid rgba(201, 162, 39, 0.3);
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    color: var(--text-gold);
+    letter-spacing: 0.1em;
+}
+
+.form-group input[type="text"],
+.form-group input[type="date"] {
+    width: 100%;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(201, 162, 39, 0.3);
+    border-radius: 10px;
+    color: var(--text-light);
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--text-gold);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
+
+.form-group input::placeholder {
+    color: rgba(240, 230, 211, 0.4);
+}
+
+/* 日付入力のカスタマイズ */
+.form-group input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.8);
+    cursor: pointer;
+}
+
+/* ===== 性別選択 ===== */
+.gender-options {
+    display: flex;
+    gap: 10px;
+}
+
+.gender-option {
+    flex: 1;
+}
+
+.gender-option input {
+    display: none;
+}
+
+.gender-btn {
+    display: block;
+    padding: 12px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(201, 162, 39, 0.3);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.gender-option input:checked + .gender-btn {
+    background: rgba(201, 162, 39, 0.2);
+    border-color: var(--text-gold);
+    color: var(--text-gold);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
+
+.gender-btn:hover {
+    border-color: rgba(201, 162, 39, 0.6);
+}
+
+/* ===== 送信ボタン ===== */
+.submit-btn {
+    width: 100%;
+    padding: 18px;
+    margin-top: 10px;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    border: none;
+    border-radius: 30px;
+    color: var(--bg-dark);
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(201, 162, 39, 0.4);
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(201, 162, 39, 0.6);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+.btn-icon {
+    font-size: 1.2rem;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* ===== 結果セクション ===== */
+.result-container {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.result-intro {
+    font-size: 1.1rem;
+    color: var(--text-gold);
+    margin-bottom: 30px;
+    letter-spacing: 0.1em;
+}
+
+/* ===== カード ===== */
+.card-container {
+    perspective: 1000px;
+    margin-bottom: 40px;
+}
+
+.card {
+    width: 280px;
+    height: 400px;
+    margin: 0 auto;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: cardReveal 1s ease-out;
+}
+
+@keyframes cardReveal {
+    0% {
+        transform: rotateY(180deg) scale(0.8);
+        opacity: 0;
+    }
+    100% {
+        transform: rotateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.card-front {
+    width: 100%;
+    height: 100%;
+    background: var(--card-bg);
+    border: 3px solid var(--text-gold);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        0 0 40px rgba(212, 175, 55, 0.2),
+        inset 0 0 60px rgba(107, 63, 160, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.card-front::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 1px solid rgba(201, 162, 39, 0.3);
+    border-radius: 15px;
+    pointer-events: none;
+}
+
+.card-front::after {
+    content: '✦';
+    position: absolute;
+    font-size: 1.5rem;
+    color: var(--text-gold);
+    opacity: 0.5;
+}
+
+.card-symbol {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    text-shadow: 0 0 30px rgba(212, 175, 55, 0.8);
+}
+
+.card-title {
+    font-size: 1.8rem;
+    color: var(--text-gold);
+    margin-bottom: 10px;
+    letter-spacing: 0.2em;
+}
+
+.card-element {
+    font-size: 1rem;
+    color: rgba(240, 230, 211, 0.7);
+    letter-spacing: 0.3em;
+}
+
+/* ===== 占い詳細 ===== */
+.fortune-details {
+    background: var(--card-bg);
+    border-radius: 20px;
+    border: 1px solid rgba(201, 162, 39, 0.3);
+    padding: 25px;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.detail-section {
+    margin-bottom: 25px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid rgba(201, 162, 39, 0.15);
+}
+
+.detail-section:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.detail-section h3 {
+    font-size: 1rem;
+    color: var(--text-gold);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.detail-section h3::before {
+    content: '◆';
+    font-size: 0.7rem;
+}
+
+.detail-section p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: rgba(240, 230, 211, 0.9);
+}
+
+/* ===== 再占いボタン ===== */
+.retry-btn {
+    padding: 15px 40px;
+    background: transparent;
+    border: 2px solid var(--text-gold);
+    border-radius: 30px;
+    color: var(--text-gold);
+    font-size: 1rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.retry-btn:hover {
+    background: rgba(201, 162, 39, 0.2);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+}
+
+/* ===== レスポンシブ ===== */
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+
+    .title {
+        font-size: 2rem;
+    }
+
+    .fortune-form {
+        padding: 25px 20px;
+    }
+
+    .card {
+        width: 260px;
+        height: 370px;
+    }
+
+    .card-symbol {
+        font-size: 4rem;
+    }
+
+    .card-title {
+        font-size: 1.5rem;
+    }
+
+    .gender-btn {
+        padding: 10px 8px;
+        font-size: 0.85rem;
+    }
+}
+
+/* ===== ローディング ===== */
+.loading {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(13, 5, 25, 0.9);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.loading.active {
+    display: flex;
+}
+
+.loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 3px solid rgba(201, 162, 39, 0.2);
+    border-top-color: var(--text-gold);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-text {
+    margin-top: 20px;
+    color: var(--text-gold);
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+}
